@@ -275,7 +275,7 @@ $("#joinForm").addEventListener("submit", async (e) => {
 
 // ------------------------------------------------------------------ effects
 (function rain() {
-  const c = $("#rain"), x = c.getContext("2d"); let w, h, cols, drops; const ch = "01ABCDEF{}<>/$#アイウエオカキクケコ".split(""), fs = 15;
+  const c = $("#rain"), x = c.getContext("2d"); let w, h, cols, drops; const ch = "01".split(""), fs = 15;
   const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; cols = Math.ceil(w / fs); drops = Array.from({ length: cols }, () => Math.random() * -50); };
   const step = () => { x.fillStyle = "rgba(4,7,10,.14)"; x.fillRect(0, 0, w, h); x.fillStyle = "#00ff9c"; x.font = fs + "px monospace";
     drops.forEach((y, i) => { x.fillText(ch[(Math.random() * ch.length) | 0], i * fs, y * fs); drops[i] = y * fs > h && Math.random() > 0.975 ? 0 : y + 1; }); };
