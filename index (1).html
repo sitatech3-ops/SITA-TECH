@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hackers Box | Learn ethical hacking. Practice legally. Defend better.</title>
+  <meta name="description" content="Hackers Box is an ethical hacking playground: learning paths, safe capture-the-flag challenges, a practice terminal and security tools. Learn to hack legally, so you can defend better.">
+  <meta name="theme-color" content="#04070a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hb.css">
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="scan" aria-hidden="true"></div>
+  <div id="boot" class="boot" hidden aria-hidden="true"><pre id="bootText"></pre><small>click or press any key to skip</small></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Hackers Box home"><img src="logo.svg" alt="" width="34" height="34"><span class="glitch" data-text="HACKERS_BOX">HACKERS_BOX</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#paths">Learn</a><a href="#arena">Challenges</a><a href="#terminal">Terminal</a><a href="#toolbox">Toolbox</a><a href="#ethics">Ethics</a><a class="cta" href="#join">Join</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">// ethical hacking academy</p>
+          <h1>Learn to <span class="glitch" data-text="hack">hack</span>.<br>Legally. So you can <span class="neon">defend</span> better.</h1>
+          <p class="lead">Hackers Box is your safe training ground: guided learning paths, capture-the-flag challenges, a practice terminal and a toolbox. Everything runs in your browser against simulated targets.</p>
+          <div class="btns"><a class="btn primary" href="#arena">Start the challenges</a><a class="btn" href="#paths">Pick a learning path</a></div>
+        </div>
+        <div class="term-card" aria-label="Terminal preview">
+          <div class="term-bar"><i></i><i></i><i></i><span>hacker@hackersbox: ~</span></div>
+          <pre id="typed" class="typed" aria-live="off"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats wrap" aria-label="Hackers Box in numbers">
+      <div><b data-count="13">0</b><span>challenges</span></div><div><b data-count="6">0</b><span>learning paths</span></div>
+      <div><b data-count="6">0</b><span>built-in tools</span></div><div><b data-count="0">0</b><span>laws broken</span></div>
+    </section>
+
+    <section id="paths" class="sec wrap">
+      <p class="eyebrow">// 01 learn</p><h2>Learning paths</h2>
+      <p class="sub">Pick a path, tick off modules as you go. Your progress is saved in this browser.</p>
+      <div class="grid3" id="pathGrid"></div>
+    </section>
+
+    <section id="arena" class="sec wrap">
+      <p class="eyebrow">// 02 practice</p><h2>Challenge arena</h2>
+      <p class="sub">Capture-the-flag style puzzles. Flags look like <code>HB{...}</code>. Solve a challenge, paste the flag below, earn points and climb the ranks.</p>
+      <!-- Nice work reading the source! Here is the flag for "Read the Room": HB{view_source_is_your_friend} -->
+      <div class="arena-top">
+        <div class="score card"><small>YOUR RANK</small><b id="rank">Rookie</b><div class="bar"><i id="bar"></i></div><span><b id="pts">0</b> points · <b id="solvedN">0</b>/13 solved</span>
+          <button class="btn small ghost" id="reset" type="button">Reset progress</button></div>
+        <form class="card flagform" id="flagForm" autocomplete="off"><label for="flagIn">Submit a flag</label>
+          <div class="row"><input id="flagIn" placeholder="HB{...}" spellcheck="false" autocapitalize="off"><button class="btn primary" type="submit">Submit</button></div><p id="flagMsg" role="status"></p></form>
+      </div>
+      <div class="chips" id="catBar" role="group" aria-label="Filter challenges"></div>
+      <div class="grid3" id="chGrid"></div>
+    </section>
+
+    <section id="terminal" class="sec wrap">
+      <p class="eyebrow">// 03 shell</p><h2>Practice terminal</h2>
+      <p class="sub">A simulated Linux box. Nothing here can hurt anything. Two challenges are hidden inside it. Type <code>help</code> to begin.</p>
+      <div class="term-card big"><div class="term-bar"><i></i><i></i><i></i><span id="termTitle">hacker@hackersbox: ~</span></div>
+        <div class="term-body" id="termBody"><div id="termOut" aria-live="polite"></div>
+          <div class="prompt"><label for="termIn" id="termPs">hacker@hackersbox:~$</label><input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></div></div></div>
+    </section>
+
+    <section id="toolbox" class="sec wrap">
+      <p class="eyebrow">// 04 tools</p><h2>Toolbox</h2>
+      <p class="sub">Handy tools that run entirely in your browser. Nothing you type is sent anywhere.</p>
+      <div class="chips" id="toolTabs" role="tablist"></div>
+      <div class="card tool" id="toolPane"></div>
+    </section>
+
+    <section id="ethics" class="sec wrap">
+      <p class="eyebrow">// 05 rules</p><h2>The Hacker's Code</h2>
+      <div class="grid2">
+        <ol class="code card">
+          <li><b>Permission first.</b> Only test systems you own or have written permission to test.</li>
+          <li><b>Do no harm.</b> No data theft, no damage, no disruption. Stop when you reach the boundary.</li>
+          <li><b>Protect people.</b> If you find private data, do not copy it. Report it.</li>
+          <li><b>Disclose responsibly.</b> Tell the owner privately and give them time to fix it.</li>
+          <li><b>Keep learning, share knowledge.</b> Teach others to defend, not to attack.</li>
+          <li><b>Own your actions.</b> Skills come with responsibility.</li>
+        </ol>
+        <div class="card warn"><h3>Legal notice</h3><p>Accessing computers or networks without permission is a crime in Kenya and almost everywhere else, for example under laws such as Kenya's Computer Misuse and Cybercrimes Act. Hackers Box only teaches defensive and permitted techniques, and every challenge here is a harmless simulation.</p>
+          <h3>Where to practise legally</h3>
+          <ul class="links2"><li><a href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe</a></li><li><a href="https://www.hackthebox.com" target="_blank" rel="noopener">Hack The Box</a></li><li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Web Security Academy</a></li><li><a href="https://overthewire.org/wargames/" target="_blank" rel="noopener">OverTheWire</a></li><li><a href="https://picoctf.org" target="_blank" rel="noopener">picoCTF</a></li><li><a href="https://owasp.org" target="_blank" rel="noopener">OWASP</a></li></ul></div>
+      </div>
+    </section>
+
+    <section id="join" class="sec wrap">
+      <p class="eyebrow">// 06 join</p><h2>Join the box</h2>
+      <p class="sub">Get notified about new challenges, workshops and training. No spam.</p>
+      <form class="card joinform" id="joinForm" novalidate>
+        <div class="grid2f"><label>Name<input name="name" maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required></label></div>
+        <label>I am interested in<select name="interest"><option>Learning ethical hacking</option><option>CTF challenges</option><option>Training for my team or school</option><option>Security advice for my business</option></select></label>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn primary" type="submit">Join Hackers Box</button><p id="joinMsg" role="status"></p>
+        <p class="small">Prefer to talk? <a href="https://wa.me/254795609046?text=Hello%20Hackers%20Box" target="_blank" rel="noopener">WhatsApp 0795 609 046</a> · <a href="mailto:info@sita-tech.co.ke">info@sita-tech.co.ke</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap"><span><img src="logo.svg" alt="" width="22" height="22"> HACKERS_BOX &copy; <span id="yr"></span></span><span>A SITA-TECH project · Learn. Practise. Defend.</span></div></footer>
+  <script type="module" src="hb.js"></script>
+</body>
+</html>
