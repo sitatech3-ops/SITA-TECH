@@ -24,8 +24,9 @@ code { font-family: var(--mono); background: rgba(0,255,156,.08); border: 1px so
 .links a:hover { background: rgba(0,255,156,.1); color: var(--g); } .links .cta { border: 1px solid var(--g); color: var(--g); }
 .burger { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: .5rem; cursor: pointer; } .burger span { display: block; width: 20px; height: 2px; background: var(--g); margin: 4px 0; }
 .glitch { position: relative; display: inline-block; } .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; opacity: .0; }
-.glitch:hover::before, .hero .glitch::before { color: var(--r); animation: gl1 3.2s infinite steps(1); opacity: .8; clip-path: inset(0 0 55% 0); }
-.glitch:hover::after, .hero .glitch::after { color: var(--c); animation: gl2 3.2s infinite steps(1); opacity: .8; clip-path: inset(55% 0 0 0); }
+.glitch:hover::before:: { color: var(--r); animation: gl1 3.2s infinite steps(1); opacity: .8; clip-path: inset(0 0 55% 0); }
+.glitch:hover::after { color: var(--c); animation: gl2 3.2s infinite steps(1); opacity: .8; clip-path: inset(55% 0 0 0); }
+.hero .glitch::before, .hero .glitch::after{ content: none; animation: none;opacity: 0;}
 @keyframes gl1 { 0%,92%,100% { transform: none; } 93% { transform: translate(-3px,1px); } 96% { transform: translate(2px,-1px); } }
 @keyframes gl2 { 0%,90%,100% { transform: none; } 91% { transform: translate(3px,-1px); } 95% { transform: translate(-2px,1px); } }
 
